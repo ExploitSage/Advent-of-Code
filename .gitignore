@@ -1,3 +1,8 @@
+# Input Files
+input.txt
+input01.txt
+input02.txt
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
