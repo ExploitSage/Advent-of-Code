@@ -8,19 +8,13 @@ waypoints = {
     'b': 4,
     'v': 5
 }
+
+instructions = [waypoints[instruction] for instruction in stdin.read().splitlines()[0].strip()]
+
 movement = 0
-
-instructions = [waypoints[char] for line in stdin.read().splitlines() for char in line.strip()]
-
-for idx, instruction in enumerate(instructions):
-    if idx == 0:
-        waypoint = waypoints['r']
-    else:
-        waypoint = instructions[idx-1]
-    
-    distance = instruction-waypoint
-    if distance <= 0:
-        distance += 6
-    movement+= distance
-
+waypoint = waypoints['r']
+for instruction in instructions:
+    movement+= ((instruction-waypoint-1)%6)+1
+    waypoint = instruction
 print(movement)
+ 
