@@ -1,7 +1,7 @@
 from sys import stdin
 
 waypoints = {
-    'r': 6,
+    'r': 0,
     'o': 1,
     'y': 2,
     'g': 3,
@@ -13,7 +13,7 @@ instructions = [waypoints[instruction] for instruction in stdin.read().splitline
 instructions.sort(reverse=True)
 
 movement = 0
-waypoint = waypoints['r']
+waypoint = waypoints['v']
 for instruction in instructions:
     movement+= ((instruction-waypoint-1)%6)+1
     waypoint = instruction
