@@ -9,21 +9,17 @@ waypoints = {
     'v': 5
 }
 
-def run_instructions(instructions):
+def run_instructions(instructions: list[int], start: int) -> int:
     global waypoints
     movement = 0
-    waypoint = waypoints['r']
+    waypoint = start
     for instruction in instructions:
-        movement += ((instruction-waypoint-1)%6)+1
+        movement += ((instruction-waypoint-1)%len(waypoints))+1
         waypoint = instruction
     return movement
 
-aoc_input = stdin.read().splitlines()
+instructions = [waypoints[instruction] for instruction in stdin.read().splitlines()[0].strip()]
+print(run_instructions(instructions, waypoints['r']))
 
-instructions = [waypoints[char] for line in aoc_input for char in line.strip()]
-print(run_instructions(instructions))
-
-waypoints['r'] = 6 # We want our starting point to be the largest value
-instructions = [waypoints[char] for line in aoc_input for char in line.strip()]
 instructions.sort(reverse=True)
-print(run_instructions(instructions))
+print(run_instructions(instructions, waypoints['v']))

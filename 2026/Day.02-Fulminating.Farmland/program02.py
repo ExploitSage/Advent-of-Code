@@ -15,7 +15,7 @@ instructions.sort(reverse=True)
 movement = 0
 waypoint = waypoints['v']
 for instruction in instructions:
-    movement+= ((instruction-waypoint-1)%6)+1
+    movement += ((instruction-waypoint-1)%len(waypoints))+1
     waypoint = instruction
+
 print(movement)
- 

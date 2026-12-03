@@ -14,7 +14,7 @@ instructions = [waypoints[instruction] for instruction in stdin.read().splitline
 movement = 0
 waypoint = waypoints['r']
 for instruction in instructions:
-    movement+= ((instruction-waypoint-1)%6)+1
+    movement += ((instruction-waypoint-1)%len(waypoints))+1
     waypoint = instruction
+
 print(movement)
- 
