@@ -8,7 +8,6 @@ for i in range(len(barcode)):
     prefix = list(barcode[:i+1])
     suffix = list(barcode[i+1:])
 
-    can_repeat = True
     for idx, s_code in enumerate(suffix):
         p_code = prefix[idx%len(prefix)]
         if s_code == "?":
@@ -18,10 +17,8 @@ for i in range(len(barcode)):
             continue
         if p_code == s_code:
             continue
-        can_repeat = False
         break
-    
-    if can_repeat:
+    else:
         instructions+=len(prefix)
         break
 

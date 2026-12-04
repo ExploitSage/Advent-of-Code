@@ -10,7 +10,6 @@ def get_num_instructions(barcodes):
             prefix = list(barcode[:i+1])
             suffix = list(barcode[i+1:])
 
-            can_repeat = True
             for idx, s_code in enumerate(suffix):
                 p_code = prefix[idx%len(prefix)]
                 if s_code == "?":
@@ -20,12 +19,11 @@ def get_num_instructions(barcodes):
                     continue
                 if p_code == s_code:
                     continue
-                can_repeat = False
                 break
-            
-            if can_repeat:
+            else:
                 instructions+=len(prefix)
                 break
+    
     return instructions
 
 print(get_num_instructions(barcodes))
