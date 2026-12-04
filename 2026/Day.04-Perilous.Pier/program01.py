@@ -20,6 +20,7 @@ for barcode in barcodes:
             if p_code == s_code:
                 continue
             can_repeat = False
+            break
         
         if can_repeat:
             instructions+=len(prefix)
