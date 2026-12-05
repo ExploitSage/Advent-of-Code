@@ -2,7 +2,7 @@ from sys import stdin
 
 def parse_button(b: str):
     if 'bksp' in b:
-        return lambda v: int(str(v)[:-1]) if v > 9 else 0
+        return lambda v: int('0'+str(v)[:-1])
     elif 'oct' in b:
         return lambda v: int(f"{v:o}")
     elif '->' in b:
