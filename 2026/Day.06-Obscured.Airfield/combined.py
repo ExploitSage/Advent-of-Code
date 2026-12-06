@@ -88,8 +88,8 @@ for i in range(8):
     
     try:
         if grid[pos2[1]][pos2[0]] == 2 \
-            and grid[pos3[1]][pos3[0]] == 3 \
-            and grid[pos1[1]][pos1[0]] == 1:
+          and grid[pos3[1]][pos3[0]] == 3 \
+          and grid[pos1[1]][pos1[0]] == 1:
             origin = (anchors[1][0]-pos[0], anchors[1][1]-pos[1])
             break
     except IndexError:
