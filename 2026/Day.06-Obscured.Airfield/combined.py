@@ -95,13 +95,13 @@ for i in range(8):
     except IndexError:
         # Out of Bound, clearly not solution
         pass
-
+    
     if i%2 == 0:
         grid = list(reversed(grid))
     else:
         grid = [list(reversed(row)) for row in grid]
     
-    if i > 0 and i%4 == 0:
+    if i == 3: # Halfway there... Woah... Living on Prayer...
         grid = [list(i) for i in zip(*grid)]
 
 for y in range(width):
