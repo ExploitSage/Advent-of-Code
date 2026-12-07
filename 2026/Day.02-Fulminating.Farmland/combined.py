@@ -1,13 +1,6 @@
 from sys import stdin
 
-waypoints = {
-    'r': 0,
-    'o': 1,
-    'y': 2,
-    'g': 3,
-    'b': 4,
-    'v': 5
-}
+waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
 
 def run_instructions(instructions: list[int], start: int) -> int:
     global waypoints
@@ -18,8 +11,8 @@ def run_instructions(instructions: list[int], start: int) -> int:
         waypoint = instruction
     return movement
 
-instructions = [waypoints[instruction] for instruction in stdin.read().splitlines()[0].strip()]
-print(run_instructions(instructions, waypoints['r']))
+instructions = [waypoints.index(instruction) for instruction in stdin.read().splitlines()[0].strip()]
+print(run_instructions(instructions, waypoints.index('r')))
 
 instructions.sort(reverse=True)
-print(run_instructions(instructions, waypoints['v']))
+print(run_instructions(instructions, waypoints.index('v')))

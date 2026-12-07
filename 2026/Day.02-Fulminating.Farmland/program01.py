@@ -1,18 +1,11 @@
 from sys import stdin
 
-waypoints = {
-    'r': 0,
-    'o': 1,
-    'y': 2,
-    'g': 3,
-    'b': 4,
-    'v': 5
-}
+waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
 
-instructions = [waypoints[instruction] for instruction in stdin.read().splitlines()[0].strip()]
+instructions = [waypoints.index(instruction) for instruction in stdin.read().splitlines()[0].strip()]
 
 movement = 0
-waypoint = waypoints['r']
+waypoint = waypoints.index('r')
 for instruction in instructions:
     movement += ((instruction-waypoint-1)%len(waypoints))+1
     waypoint = instruction
