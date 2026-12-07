@@ -22,24 +22,20 @@ grid = []
 corners = set([light for light,conn in lights.items() if len(conn) == 2])
 edges = set([light for light,conn in lights.items() if len(conn) == 3])
 width = len(edges)//4+2 # math.sqrt(len(lights))
-last_start = None
 
 for y in range(width):
     line = []
-    if last_start == None:
-        line.append(corners.pop())
-    else:
-        for conn in lights[last_start]:
-            if conn not in edges and conn not in corners:
-                continue
-            line.append(conn)
-            edges.discard(conn)
-            corners.discard(conn)
-            break
-    
-    for x in range(1,width):
-        for conn in lights[line[x-1]]:
+    for x in range(width):
+        if x == 0:
             if y == 0:
+                line.append(corners.pop())
+                continue
+            previous = grid[y-1][0]
+        else:
+            previous = line[x-1]
+        
+        for conn in lights[previous]:
+            if y == 0 or x == 0:
                 if conn not in edges and conn not in corners:
                     continue
             else:
@@ -49,10 +45,7 @@ for y in range(width):
             edges.discard(conn)
             corners.discard(conn)
             break
-    
-    
     grid.append(line)
-    last_start = line[0]
 
 print(grid[width//2][width//2])
 
